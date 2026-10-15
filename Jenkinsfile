@@ -4,7 +4,7 @@ pipeline{
          string(name: 'SOURCE_FILE',description: 'Enter your webpage file name' ,defaultValue: 'index.html')
          string(name: 'FILE_PATH' ,description: 'Enter your file name' ,defaultValue: '/var/www/html')
          string(name: 'DESTINATION_FILE' ,description: 'Enter your destination file pth' ,defaultValue: 'index.nginx-debian.html')
-         choice(name: 'SERVICE' ,choices: ['nginx','docker','apache'] ,descriptin: 'Enter your service name')
+         choice(name: 'SERVICE' ,choices: ['nginx','docker','apache'] ,description: 'Enter your service name')
      }
     stages{
         stage('build'){
