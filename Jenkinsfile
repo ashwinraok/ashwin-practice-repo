@@ -32,13 +32,19 @@ pipeline {
                 cleanWorkspace() // Calls the clean workspace stage
             }
         }
+        ras275249@denue6ts033:~/jenkins-shared-library/jenkins-shared-library$ cd vars/
 
-        def loadYaml() {
+ras275249@denue6ts033:~/jenkins-shared-library/jenkins-shared-library/vars$ ls
+buildStage.groovy  cleanWorkspace.groovy  prepareWorkspace.groovy  testStage.groovy
+ras275249@denue6ts033:~/jenkins-shared-library/jenkins-shared-library/vars$ cat prepareWorkspace.groovy
+
+def loadYaml() {
     // This needs to be called from within a script block
     return script {
         readYaml file: 'config.yml' // Adjust the path if necessary
     }
 }
+ras275249@denue6ts033:~/jenkins-shared-library/jenkins-shared-library/vars$ cat buildStage.groovy
 
 def call() {
     script {
@@ -50,12 +56,15 @@ def call() {
         """
     }
 }
+ras275249@denue6ts033:~/jenkins-shared-library/jenkins-shared-library/vars$ cat testStage.groovy
+        
 def loadYaml() {
     // This needs to be called from within a script block
     return script {
         readYaml file: 'config.yml' // Adjust the path if necessary
     }
 }
+ras275249@denue6ts033:~/jenkins-shared-library/jenkins-shared-library/vars$ cat cleanWorkspace.groovy
 
 def call() {
     script {
@@ -99,6 +108,8 @@ def call() {
         sh """
             echo 'This is the ${stageName} stage'
         """
+        ras275249@denue6ts033:~/jenkins-shared-library/jenkins-shared-library/vars$ cat cleanWorkspace.groovy
+
     }
 }
     }
