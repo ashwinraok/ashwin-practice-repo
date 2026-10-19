@@ -1,7 +1,7 @@
-@Library('my-shared-library@paccar_temp') _
+@Library('my-shared-library@paccar_tmp') _
 
 pipeline {
-    agent any
+    agent {label 'node2'}
 
     stages {
         stage('Checkout') {
@@ -32,5 +32,74 @@ pipeline {
                 cleanWorkspace() // Calls the clean workspace stage
             }
         }
+
+        def loadYaml() {
+    // This needs to be called from within a script block
+    return script {
+        readYaml file: 'config.yml' // Adjust the path if necessary
+    }
+}
+
+def call() {
+    script {
+        def config = loadYaml()
+        def stageName = config.prepare.stage_name
+
+        sh """
+            echo 'This is the ${stageName} stage'
+        """
+    }
+}
+def loadYaml() {
+    // This needs to be called from within a script block
+    return script {
+        readYaml file: 'config.yml' // Adjust the path if necessary
+    }
+}
+
+def call() {
+    script {
+        def config = loadYaml()
+        def stageName = config.build.stage_name
+
+        sh """
+            echo 'This is the ${stageName} stage'
+        """
+    }
+}
+def loadYaml() {
+    // This needs to be called from within a script block
+    return script {
+        readYaml file: 'config.yml' // Adjust the path if necessary
+    }
+}
+
+def call() {
+    script {
+        def config = loadYaml()
+        def stageName = config.test.stage_name
+
+        sh """
+            echo 'This is the ${stageName} stage'
+        """
+    }
+}
+        def loadYaml() {
+    // This needs to be called from within a script block
+    return script {
+        readYaml file: 'config.yml' // Adjust the path if necessary
+    }
+}
+
+def call() {
+    script {
+        def config = loadYaml()
+        def stageName = config.clean.stage_name
+
+        sh """
+            echo 'This is the ${stageName} stage'
+        """
+    }
+}
     }
 }
