@@ -6,7 +6,7 @@ pipeline {
     stages {
         stage('Checkout') {
             steps {
-                git branch: 'main', url: 'https://github.com/ravitips/config_file.git'
+                git branch: 'main', url: 'https://github.com/ashwinraok/rao-tech-repo.git'
             }
         }
         stage('Prepare WS') {
